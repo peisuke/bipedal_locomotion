@@ -1,0 +1,16 @@
+# Example structure
+source_joint_names:  # Source backend joint order
+  - left_hip_joint
+  - right_hip_joint
+  - left_knee_joint
+  - right_knee_joint
+  - left_ankle_joint
+  - right_ankle_joint
+target_joint_names:  # Target backend joint order
+  - left_hip_joint
+  - right_hip_joint
+  - left_knee_joint
+  - right_knee_joint
+  - left_ankle_joint
+  - right_ankle_joint
+
