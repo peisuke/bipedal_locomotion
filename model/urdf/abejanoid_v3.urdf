@@ -1,0 +1,529 @@
+<?xml version="1.0" ?>
+<robot name="robot_x330" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Material definitions -->
+  <material name="black">
+    <color rgba="0.1 0.1 0.1 1.0"/>
+  </material>
+
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0.0006117682381454103 -2.6657849400439916e-05 0.006380547315756216" rpy="0 0 0"/>
+      <mass value="0.01348"/>
+      <inertia ixx="0.000133" iyy="1.1e-05" izz="0.000139" ixy="0.0" iyz="0.0" ixz="0.0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="silver"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+  
+  <link name="right_connector_1">
+    <inertial>
+      <origin xyz="-2.1452125357937068e-08 -0.000555568235048487 -0.01946261968291647" rpy="0 0 0"/>
+      <mass value="0.007745"/>
+      <inertia ixx="1.8e-05" iyy="1.7e-05" izz="7e-06" ixy="-0.0" iyz="-1e-06" ixz="0.0"/>
+    </inertial>
+    <visual>
+      <origin xyz="-0.000486 0.047543 0.030468" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/right_connector_1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="silver"/>
+    </visual>
+    <collision>
+      <origin xyz="-0.000486 0.047543 0.030468" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/right_connector_1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+  
+  <link name="left_connector_1">
+    <inertial>
+      <origin xyz="-6.475802671476955e-07 0.000555252536246692 -0.019462619682917095" rpy="0 0 0"/>
+      <mass value="0.007745"/>
+      <inertia ixx="1.8e-05" iyy="1.7e-05" izz="7e-06" ixy="-0.0" iyz="1e-06" ixz="-0.0"/>
+    </inertial>
+    <visual>
+      <origin xyz="-0.000486 -0.04749 0.030468" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/left_connector_1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="silver"/>
+    </visual>
+    <collision>
+      <origin xyz="-0.000486 -0.04749 0.030468" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/left_connector_1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+  
+  <link name="right_connector_2">
+    <inertial>
+      <origin xyz="-2.1452126215269936e-08 -0.0005555682350488825 -0.019462619682916474" rpy="0 0 0"/>
+      <mass value="0.007745"/>
+      <inertia ixx="1.8e-05" iyy="1.7e-05" izz="7e-06" ixy="-0.0" iyz="-1e-06" ixz="0.0"/>
+    </inertial>
+    <visual>
+      <origin xyz="-0.000486 0.047543 0.101468" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/right_connector_2.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="silver"/>
+    </visual>
+    <collision>
+      <origin xyz="-0.000486 0.047543 0.101468" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/right_connector_2.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+  
+  <link name="left_connector_2">
+    <inertial>
+      <origin xyz="-6.475802678615884e-07 0.0005552525362462271 -0.019462619682917237" rpy="0 0 0"/>
+      <mass value="0.007745"/>
+      <inertia ixx="1.8e-05" iyy="1.7e-05" izz="7e-06" ixy="-0.0" iyz="1e-06" ixz="-0.0"/>
+    </inertial>
+    <visual>
+      <origin xyz="-0.000486 -0.04749 0.101468" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/left_connector_2.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="silver"/>
+    </visual>
+    <collision>
+      <origin xyz="-0.000486 -0.04749 0.101468" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/left_connector_2.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+  
+  <link name="left_motor_1">
+    <inertial>
+      <origin xyz="-3.345207611926866e-07 -4.3156508686137407e-07 -0.01749175450943822" rpy="0 0 0"/>
+      <mass value="0.02300"/>
+      <inertia ixx="1.9e-05" iyy="1.7e-05" izz="1.1e-05" ixy="-0.0" iyz="-0.0" ixz="-0.0"/>
+    </inertial>
+    <visual>
+      <origin xyz="-0.000486 -0.04749 0.059968" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/left_motor_1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <origin xyz="-0.000486 -0.04749 0.059968" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/left_motor_1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+  
+  <link name="right_motor_1">
+    <inertial>
+      <origin xyz="-3.3451163188307365e-07 1.1586628455989567e-07 -0.017491754509437497" rpy="0 0 0"/>
+      <mass value="0.02300"/>
+      <inertia ixx="1.9e-05" iyy="1.7e-05" izz="1.1e-05" ixy="-0.0" iyz="0.0" ixz="0.0"/>
+    </inertial>
+    <visual>
+      <origin xyz="-0.000486 0.047543 0.059968" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/right_motor_1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <origin xyz="-0.000486 0.047543 0.059968" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/right_motor_1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+  
+  <link name="right_motor_2">
+    <inertial>
+      <origin xyz="-3.3451163280171815e-07 1.1586628442111779e-07 -0.017491754509437463" rpy="0 0 0"/>
+      <mass value="0.02300"/>
+      <inertia ixx="1.9e-05" iyy="1.7e-05" izz="1.1e-05" ixy="-0.0" iyz="0.0" ixz="0.0"/>
+    </inertial>
+    <visual>
+      <origin xyz="-0.000486 0.047543 0.130968" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/right_motor_2.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <origin xyz="-0.000486 0.047543 0.130968" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/right_motor_2.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+  
+  <link name="left_motor_2">
+    <inertial>
+      <origin xyz="-3.345207620355454e-07 -4.3156508698627416e-07 -0.017491754509438268" rpy="0 0 0"/>
+      <mass value="0.02300"/>
+      <inertia ixx="1.9e-05" iyy="1.7e-05" izz="1.1e-05" ixy="-0.0" iyz="-0.0" ixz="-0.0"/>
+    </inertial>
+    <visual>
+      <origin xyz="-0.000486 -0.04749 0.130968" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/left_motor_2.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <origin xyz="-0.000486 -0.04749 0.130968" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/left_motor_2.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+  
+  <link name="right_link_1">
+    <inertial>
+      <origin xyz="-3.3451619526421363e-07 0.014500106781186912 -0.01031268542336445" rpy="0 0 0"/>
+      <mass value="0.00400"/>
+      <inertia ixx="5e-06" iyy="2e-06" izz="4e-06" ixy="0.0" iyz="0.0" ixz="-0.0"/>
+    </inertial>
+    <visual>
+      <origin xyz="-0.000486 0.062043 0.013468" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/right_link_1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="silver"/>
+    </visual>
+    <collision>
+      <origin xyz="-0.000486 0.062043 0.013468" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/right_link_1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+  
+  <link name="right_link_2">
+    <inertial>
+      <origin xyz="-3.345161961746182e-07 0.014500106781186774 -0.010312685423364554" rpy="0 0 0"/>
+      <mass value="0.00400"/>
+      <inertia ixx="5e-06" iyy="2e-06" izz="4e-06" ixy="0.0" iyz="0.0" ixz="-0.0"/>
+    </inertial>
+    <visual>
+      <origin xyz="-0.000486 0.062043 0.084468" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/right_link_2.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="silver"/>
+    </visual>
+    <collision>
+      <origin xyz="-0.000486 0.062043 0.084468" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/right_link_2.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+  
+  <link name="right_link_3">
+    <inertial>
+      <origin xyz="-3.345161970805233e-07 0.01450010678118644 -0.010312685423364526" rpy="0 0 0"/>
+      <mass value="0.00400"/>
+      <inertia ixx="5e-06" iyy="2e-06" izz="4e-06" ixy="0.0" iyz="0.0" ixz="-0.0"/>
+    </inertial>
+    <visual>
+      <origin xyz="-0.000486 0.062043 0.155468" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/right_link_3.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="silver"/>
+    </visual>
+    <collision>
+      <origin xyz="-0.000486 0.062043 0.155468" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/right_link_3.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+  
+  <link name="left_link_1">
+    <inertial>
+      <origin xyz="-3.3451619658309137e-07 -0.014500422479988513 -0.010312685423364963" rpy="0 0 0"/>
+      <mass value="0.00400"/>
+      <inertia ixx="5e-06" iyy="2e-06" izz="4e-06" ixy="0.0" iyz="0.0" ixz="0.0"/>
+    </inertial>
+    <visual>
+      <origin xyz="-0.000486 -0.06199 0.013468" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/left_link_1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="silver"/>
+    </visual>
+    <collision>
+      <origin xyz="-0.000486 -0.06199 0.013468" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/left_link_1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+  
+  <link name="left_link_2">
+    <inertial>
+      <origin xyz="-3.3451619734246657e-07 -0.01450042247998884 -0.010312685423365081" rpy="0 0 0"/>
+      <mass value="0.00400"/>
+      <inertia ixx="5e-06" iyy="2e-06" izz="4e-06" ixy="0.0" iyz="0.0" ixz="0.0"/>
+    </inertial>
+    <visual>
+      <origin xyz="-0.000486 -0.06199 0.084468" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/left_link_2.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="silver"/>
+    </visual>
+    <collision>
+      <origin xyz="-0.000486 -0.06199 0.084468" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/left_link_2.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+  
+  <link name="left_link_3">
+    <inertial>
+      <origin xyz="-3.3451619819513737e-07 -0.014500422479989249 -0.010312685423365109" rpy="0 0 0"/>
+      <mass value="0.00400"/>
+      <inertia ixx="5e-06" iyy="2e-06" izz="4e-06" ixy="0.0" iyz="0.0" ixz="0.0"/>
+    </inertial>
+    <visual>
+      <origin xyz="-0.000486 -0.06199 0.155468" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/left_link_3.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="silver"/>
+    </visual>
+    <collision>
+      <origin xyz="-0.000486 -0.06199 0.155468" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/left_link_3.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+  
+  <link name="left_foot">
+    <inertial>
+      <origin xyz="0.006628475328152396 -4.2247998940925235e-07 -0.010225831683104952" rpy="0 0 0"/>
+      <mass value="0.01003"/>
+      <inertia ixx="1.8e-05" iyy="3.3e-05" izz="4.6e-05" ixy="-0.0" iyz="0.0" ixz="2e-06"/>
+    </inertial>
+    <visual>
+      <origin xyz="-0.000486 -0.04749 0.172468" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/left_foot.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="silver"/>
+    </visual>
+    <collision>
+      <origin xyz="-0.000486 -0.04749 0.172468" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/left_foot.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+  
+  <link name="right_foot">
+    <inertial>
+      <origin xyz="0.006628475328153566 1.0678118629592337e-07 -0.010225831683104258" rpy="0 0 0"/>
+      <mass value="0.01003"/>
+      <inertia ixx="1.8e-05" iyy="3.3e-05" izz="4.6e-05" ixy="0.0" iyz="0.0" ixz="2e-06"/>
+    </inertial>
+    <visual>
+      <origin xyz="-0.000486 0.047543 0.172468" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/right_foot.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="silver"/>
+    </visual>
+    <collision>
+      <origin xyz="-0.000486 0.047543 0.172468" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/right_foot.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+  
+  <link name="left_motor_base">
+    <inertial>
+      <origin xyz="-3.345207604143379e-07 -4.3156508652136827e-07 -0.017491754509438007" rpy="0 0 0"/>
+      <mass value="0.02300"/>
+      <inertia ixx="1.9e-05" iyy="1.7e-05" izz="1.1e-05" ixy="-0.0" iyz="-0.0" ixz="-0.0"/>
+    </inertial>
+    <visual>
+      <origin xyz="-0.000486 -0.04749 -0.011032" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/left_motor_base.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <origin xyz="-0.000486 -0.04749 -0.011032" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/left_motor_base.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+  
+  <link name="right_motor_base">
+    <inertial>
+      <origin xyz="-3.34511631235046e-07 1.158662849901071e-07 -0.01749175450943738" rpy="0 0 0"/>
+      <mass value="0.02300"/>
+      <inertia ixx="1.9e-05" iyy="1.7e-05" izz="1.1e-05" ixy="-0.0" iyz="0.0" ixz="0.0"/>
+    </inertial>
+    <visual>
+      <origin xyz="-0.000486 0.047543 -0.011032" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/right_motor_base.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <origin xyz="-0.000486 0.047543 -0.011032" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/right_motor_base.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+  
+  <joint name="right_link1_connector_mount" type="fixed">
+    <origin xyz="0.0 0.0145 -0.017" rpy="0 0 0"/>
+    <parent link="right_link_1"/>
+    <child link="right_connector_1"/>
+  </joint>
+  
+  <joint name="left_link1_connector_mount" type="fixed">
+    <origin xyz="0.0 -0.0145 -0.017" rpy="0 0 0"/>
+    <parent link="left_link_1"/>
+    <child link="left_connector_1"/>
+  </joint>
+  
+  <joint name="right_link2_connector_mount" type="fixed">
+    <origin xyz="0.0 0.0145 -0.017" rpy="0 0 0"/>
+    <parent link="right_link_2"/>
+    <child link="right_connector_2"/>
+  </joint>
+  
+  <joint name="left_link2_connector_mount" type="fixed">
+    <origin xyz="0.0 -0.0145 -0.017" rpy="0 0 0"/>
+    <parent link="left_link_2"/>
+    <child link="left_connector_2"/>
+  </joint>
+  
+  <joint name="left_connector1_motor_mount" type="fixed">
+    <origin xyz="0.0 0.0 -0.0295" rpy="0 0 0"/>
+    <parent link="left_connector_1"/>
+    <child link="left_motor_1"/>
+  </joint>
+  
+  <joint name="right_connector1_motor_mount" type="fixed">
+    <origin xyz="0.0 0.0 -0.0295" rpy="0 0 0"/>
+    <parent link="right_connector_1"/>
+    <child link="right_motor_1"/>
+  </joint>
+  
+  <joint name="right_connector2_motor_mount" type="fixed">
+    <origin xyz="0.0 0.0 -0.0295" rpy="0 0 0"/>
+    <parent link="right_connector_2"/>
+    <child link="right_motor_2"/>
+  </joint>
+  
+  <joint name="left_connector2_motor_mount" type="fixed">
+    <origin xyz="0.0 0.0 -0.0295" rpy="0 0 0"/>
+    <parent link="left_connector_2"/>
+    <child link="left_motor_2"/>
+  </joint>
+  
+  <joint name="right_hip_joint" type="revolute">
+    <origin xyz="0.0 -0.0145 -0.0245" rpy="0 0 0"/>
+    <parent link="right_motor_base"/>
+    <child link="right_link_1"/>
+    <axis xyz="0.0 -1.0 0.0"/>
+    <limit upper="1.0" lower="-0.5" effort="100" velocity="100"/>
+  </joint>
+  
+  <joint name="right_knee_joint" type="revolute">
+    <origin xyz="0.0 -0.0145 -0.0245" rpy="0 0 0"/>
+    <parent link="right_motor_1"/>
+    <child link="right_link_2"/>
+    <axis xyz="0.0 -1.0 0.0"/>
+    <limit upper="0.0" lower="-1.4" effort="100" velocity="100"/>
+  </joint>
+  
+  <joint name="right_ankle_joint" type="revolute">
+    <origin xyz="0.0 -0.0145 -0.0245" rpy="0 0 0"/>
+    <parent link="right_motor_2"/>
+    <child link="right_link_3"/>
+    <axis xyz="0.0 -1.0 0.0"/>
+    <limit upper="0.5" lower="-1.0" effort="100" velocity="100"/>
+  </joint>
+  
+  <joint name="left_hip_joint" type="revolute">
+    <origin xyz="0.0 0.0145 -0.0245" rpy="0 0 0"/>
+    <parent link="left_motor_base"/>
+    <child link="left_link_1"/>
+    <axis xyz="-0.0 1.0 -0.0"/>
+    <limit upper="0.5" lower="-1.0" effort="100" velocity="100"/>
+  </joint>
+  
+  <joint name="left_knee_joint" type="revolute">
+    <origin xyz="0.0 0.0145 -0.0245" rpy="0 0 0"/>
+    <parent link="left_motor_1"/>
+    <child link="left_link_2"/>
+    <axis xyz="-0.0 1.0 -0.0"/>
+    <limit upper="1.4" lower="0.0" effort="100" velocity="100"/>
+  </joint>
+  
+  <joint name="left_ankle_joint" type="revolute">
+    <origin xyz="0.0 0.0145 -0.0245" rpy="0 0 0"/>
+    <parent link="left_motor_2"/>
+    <child link="left_link_3"/>
+    <axis xyz="-0.0 1.0 -0.0"/>
+    <limit upper="1.0" lower="-0.0" effort="100" velocity="100"/>
+  </joint>
+  
+  <joint name="left_foot_mount" type="fixed">
+    <origin xyz="0.0 -0.0145 -0.017" rpy="0 0 0"/>
+    <parent link="left_link_3"/>
+    <child link="left_foot"/>
+  </joint>
+  
+  <joint name="right_foot_mount" type="fixed">
+    <origin xyz="0.0 0.0145 -0.017" rpy="0 0 0"/>
+    <parent link="right_link_3"/>
+    <child link="right_foot"/>
+  </joint>
+  
+  <joint name="left_base_mount" type="fixed">
+    <origin xyz="0.000486 0.04749 0.011032" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="left_motor_base"/>
+  </joint>
+  
+  <joint name="right_base_mount" type="fixed">
+    <origin xyz="0.000486 -0.047543 0.011032" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="right_motor_base"/>
+  </joint>
+
+
+</robot>
