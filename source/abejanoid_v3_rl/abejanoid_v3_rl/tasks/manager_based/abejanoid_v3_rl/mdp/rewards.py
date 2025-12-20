@@ -528,6 +528,49 @@ def feet_x_range_penalty(
     return penalty
 
 
+def stand_fix_pos(
+    env: ManagerBasedRLEnv,
+    asset_cfg: SceneEntityCfg = SceneEntityCfg("robot"),
+) -> torch.Tensor:
+    """
+    Penalty for foot X positions outside normal ranges - prevents excessive foot spreading in X direction.
+    参照軌跡分析に基づくX方向範囲制限のみ。
+    
+    Args:
+        left_x_range: 左足のX方向許容範囲 (min, max)
+        right_x_range: 右足のX方向許容範囲 (min, max)
+    """
+    # Get robot data
+    asset: Articulation = env.scene[asset_cfg.name]
+    current_link_positions = asset.data.body_pos_w  # (num_envs, num_links, 3)
+    current_base_quat = asset.data.root_quat_w      # (num_envs, 4)
+    
+    # Get base position
+    base_pos = current_link_positions[:, 0, :]  # (num_envs, 3)
+    
+    # Calculate relative positions for all links in world coordinates
+    relative_pos_world = current_link_positions - base_pos.unsqueeze(1)  # (num_envs, num_links, 3)
+    
+    # Reshape for batch quaternion application
+    relative_pos_world_flat = relative_pos_world.reshape(-1, 3)
+    num_links = current_link_positions.shape[1]
+    base_quat_repeated = current_base_quat.unsqueeze(1).repeat(1, num_links, 1).reshape(-1, 4)
+    
+    # Transform all positions to base_link local coordinates at once
+    from isaaclab.utils.math import quat_apply_inverse
+    relative_pos_local_flat = quat_apply_inverse(base_quat_repeated, relative_pos_world_flat)
+    relative_pos_local = relative_pos_local_flat.reshape(current_link_positions.shape)
+    
+    # Get foot positions in local coordinates: left_foot=18, right_foot=17
+    left_foot_local = relative_pos_local[:, 18, :]   # (num_envs, 3)
+    right_foot_local = relative_pos_local[:, 17, :]  # (num_envs, 3)
+    
+    penalty = torch.abs(left_foot_local[:, 0] - right_foot_local[:, 0]) / 0.1
+    
+    return penalty.sum(dim=-1)
+
+
+
 def feet_x_range_utilization_reward(
     env: ManagerBasedRLEnv,
     left_x_range: tuple = (-0.14, 0.02),    # 左足X範囲 (参照軌跡 mean±2std)
@@ -2050,3 +2093,52 @@ class x_direction_imitation_reward(ManagerTermBase):
         self.current_step += 1
         
         return reward
+
+
+def gait_phase_reward(
+    env: ManagerBasedRLEnv,
+    asset_cfg: SceneEntityCfg = SceneEntityCfg("robot"),
+    sensor_cfg: SceneEntityCfg = SceneEntityCfg("contact_forces", body_names=["right_foot", "left_foot"]),
+    phase_offset: float = 0.5,
+) -> torch.Tensor:
+    """位相ベースの歩容報酬（スイング相で接地ペナルティ、スタンス相で足移動ペナルティ）"""
+    
+    # 観測値からsin/cos値を取得（42, 43番目）
+    obs = env.obs_buf["policy"]
+    sin_phase = obs[:, 42]  # sin(2π * phase)
+    cos_phase = obs[:, 43]  # cos(2π * phase)
+    
+    # 位相を復元 (atan2でsin, cosから位相を求める)
+    phase = torch.atan2(sin_phase, cos_phase) / (2 * torch.pi) % 1.0
+    
+    # 左右の位相（右足が0.5位相ずれ）
+    phase_left = phase
+    phase_right = (phase + phase_offset) % 1.0
+    
+    # スイング相マスク（位相0〜0.5がスイング）
+    swing_mask_left = (phase_left < 0.5).float()
+    swing_mask_right = (phase_right < 0.5).float()
+    
+    # 接触センサからの接触力を取得
+    contact_sensor = env.scene.sensors[sensor_cfg.name]
+    contact_forces = contact_sensor.data.net_forces_w  # Shape: [num_envs, num_bodies, 3]
+    
+    # 右足、左足の順で取得
+    grf_right = torch.norm(contact_forces[:, 0, :], dim=-1)  # right_foot
+    grf_left = torch.norm(contact_forces[:, 1, :], dim=-1)   # left_foot
+    
+    # 足速度を取得 (body index: left_foot=17, right_foot=18)
+    asset: Articulation = env.scene[asset_cfg.name]
+    body_vel = asset.data.body_lin_vel_w
+    vel_left = torch.norm(body_vel[:, 17, :], dim=-1)
+    vel_right = torch.norm(body_vel[:, 18, :], dim=-1)
+    
+    # スイング相で接地していたらペナルティ
+    r_grf = -(swing_mask_left * (1 - torch.exp(-0.01 * grf_left ** 2)) +
+              swing_mask_right * (1 - torch.exp(-0.01 * grf_right ** 2)))
+    
+    # スタンス相で足が動いていたらペナルティ
+    r_spd = -((1 - swing_mask_left) * (1 - torch.exp(-2 * vel_left ** 2)) +
+              (1 - swing_mask_right) * (1 - torch.exp(-2 * vel_right ** 2)))
+    
+    return r_grf + r_spd

@@ -78,6 +78,7 @@ class ActionsCfg:
             "right_hip_joint",
         ],
         scale=1.0 # DC motor: much higher scale for stronger actions
+        #scale=0.3 # DC motor: much higher scale for stronger actions
     )
     xl330_effort = mdp.JointEffortActionCfg(
         asset_name="robot",
@@ -88,6 +89,7 @@ class ActionsCfg:
             "right_ankle_joint",
         ],
         scale=1.0 # DC motor: much higher scale for stronger actions
+        #scale=0.2 # DC motor: much higher scale for stronger actions
     )
 
 
@@ -114,6 +116,7 @@ class ObservationsCfg:
             params={"asset_cfg": SceneEntityCfg("robot", body_names=["left_motor_1", "right_motor_1"])},  # v2と同じLeft, Right順に修正
         )
         actions = ObsTerm(func=mdp.last_action)
+        clock = ObsTerm(func=mdp.clock, params={"cycle_time": 0.64})
 
         def __post_init__(self):
             self.enable_corruption = False
@@ -123,10 +126,10 @@ class ObservationsCfg:
     class StudentCfg(ObsGroup):
         """Observations for student policy - IMU-based sensors only."""
 
-        base_ang_vel = ObsTerm(func=mdp.base_ang_vel, scale=0.25)
-        base_yaw_roll = ObsTerm(func=mdp.base_yaw_roll)
-        joint_pos_norm = ObsTerm(func=mdp.joint_pos_limit_normalized)
-        joint_vel_rel = ObsTerm(func=mdp.joint_vel_rel, scale=0.1)
+        base_ang_vel = ObsTerm(func=mdp.base_ang_vel, scale=0.25, noise=Unoise(n_min=-0.04, n_max=0.04))
+        base_yaw_roll = ObsTerm(func=mdp.base_yaw_roll, noise=Unoise(n_min=-0.02, n_max=0.02))
+        joint_pos_norm = ObsTerm(func=mdp.joint_pos_limit_normalized, noise=Unoise(n_min=-0.02, n_max=0.02))
+        joint_vel_rel = ObsTerm(func=mdp.joint_vel_rel, scale=0.1, noise=Unoise(n_min=-0.05, n_max=0.05))
         actions = ObsTerm(func=mdp.last_action)
 
         def __post_init__(self):
@@ -152,8 +155,8 @@ class EventCfg:
         mode="startup",
         params={
             "asset_cfg": SceneEntityCfg("robot", body_names=".*"),
-            "static_friction_range": (0.8, 0.8),
-            "dynamic_friction_range": (0.6, 0.6),
+            "static_friction_range": (0.8, 1.2),
+            "dynamic_friction_range": (0.6, 1.0),
             "restitution_range": (0.0, 0.0),
             "num_buckets": 64,
         },
@@ -221,23 +224,29 @@ class RewardsCfg:
     
     # (5) Penalty for large action commands
     lin_vel_z_l2 = RewTerm(func=mdp.lin_vel_z_l2, weight=-2.0)
-    ang_vel_xy_l2 = RewTerm(func=mdp.ang_vel_xy_l2, weight=-0.001)
+    ang_vel_xy_l2 = RewTerm(func=mdp.ang_vel_xy_l2, weight=-0.0001)
     action_l2 = RewTerm(func=mdp.action_l2, weight=-0.0001)
+    #action_l2 = RewTerm(func=mdp.action_l2, weight=-0.001)
     flat_orientation_l2 = RewTerm(func=mdp.flat_orientation_l2, weight=-2.0)
     dof_torques_l2 = RewTerm(
         func=mdp.joint_torques_l2, 
-        weight=-1.0e-7
+        weight=-1.0e-3
     )
     dof_acc_l2 = RewTerm(
         func=mdp.joint_acc_l2,
         weight=-1.0e-9
     )
     
+    #gait_phase_reward = RewTerm(
+    #    func=mdp.gait_phase_reward,
+    #    weight=10.0
+    #)
+    
     # Target speed tracking reward (based on analysis of good trajectory)
     #target_speed_tracking = RewTerm(func=mdp.target_speed_tracking_reward, weight=5.0, params={"target_speed": 0.358})
     
     # Reference height reward (based on reference trajectory distribution)
-    reference_height = RewTerm(func=mdp.reference_height_reward, weight=2.0, params={"target_height": 0.1709, "target_std": 0.008})
+    #reference_height = RewTerm(func=mdp.reference_height_reward, weight=2.0, params={"target_height": 0.1709, "target_std": 0.008})
 
     #dof_pos_limits = RewTerm(
     #    func=mdp.joint_pos_limits,
@@ -279,7 +288,7 @@ class RewardsCfg:
     
     feet_air_time_positive_biped = RewTerm(
         func=mdp.feet_air_time_positive_biped,
-        weight=1.0,
+        weight=8.0,
         params={
             "sensor_cfg": SceneEntityCfg("contact_forces", body_names=[
                 "right_foot", "left_foot"
@@ -290,7 +299,7 @@ class RewardsCfg:
     
     feet_slide = RewTerm(
         func=mdp.feet_slide,
-        weight=-1.0,
+        weight=-2.0,
         params={
             "sensor_cfg": SceneEntityCfg("contact_forces", body_names=[
                 "right_foot", "left_foot"
@@ -302,7 +311,6 @@ class RewardsCfg:
     )   
     
     termination_penalty = RewTerm(func=mdp.is_terminated, weight=-200.0)
-     
     
     ## 新しい条件付き空中時間報酬 - 片足接地時のみ適用
     #single_support_air_time = RewTerm(

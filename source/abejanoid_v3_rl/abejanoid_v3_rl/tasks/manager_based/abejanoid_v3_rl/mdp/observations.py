@@ -5,12 +5,14 @@
 
 from __future__ import annotations
 
+import numpy as np
 import torch
 from typing import TYPE_CHECKING
 
 import isaaclab.utils.math as math_utils
 from isaaclab.assets import Articulation
 from isaaclab.managers import SceneEntityCfg
+from isaaclab.managers import ManagerTermBase, ObservationTermCfg
 
 if TYPE_CHECKING:
     from isaaclab.envs import ManagerBasedEnv
@@ -73,3 +75,34 @@ def base_angle_to_target(
     angle_to_target = torch.atan2(torch.sin(angle_to_target), torch.cos(angle_to_target))
 
     return angle_to_target.unsqueeze(-1)
+
+class clock(ManagerTermBase): 
+    """周期性に関する観測（sin/cosクロック信号）"""
+
+    def __init__(self, cfg: ObservationTermCfg, env: ManagerBasedEnv):
+        super().__init__(cfg, env)
+
+        # 前フレームの足X位置
+        self.phase = torch.zeros(env.num_envs, device=env.device)
+        self.cycle_time: float = cfg.params.get('cycle_time', 0.64)
+
+    def reset(self, env_ids: torch.Tensor | None = None):
+        """環境リセット時の状態初期化"""
+        self.phase[env_ids] = 0.0
+
+    def __call__(
+        self,
+        env: ManagerBasedRLEnv,
+        cycle_time: tuple = None
+    ) -> torch.Tensor:
+        if cycle_time is not None:
+            self.cycle_time = cycle_time
+
+        self.phase = (self.phase + env.step_dt / self.cycle_time) % 1.0
+        
+        clock = torch.stack([
+            torch.sin(2 * np.pi * self.phase),
+            torch.cos(2 * np.pi * self.phase)
+        ], dim=-1)
+
+        return clock

@@ -16,12 +16,13 @@ from isaaclab_rl.rsl_rl import (
 class AbejanoidDistillationRunnerCfg(RslRlDistillationRunnerCfg):
     """Configuration for distillation runner for Abejanoid robot."""
     
-    num_steps_per_env = 16
+    num_steps_per_env = 24
     max_iterations = 30000
-    save_interval = 5000
+    save_interval = 1000
     experiment_name = "abejanoid_v3_rl"  # Same as teacher model
     run_name = "distillation"  # Will append to timestamp
     wandb_project = "abejanoid_v3_distillation"
+    clip_actions = 10.0
     
     # Define observation groups for distillation
     # Student uses reduced observation set (no force sensors)
@@ -29,7 +30,7 @@ class AbejanoidDistillationRunnerCfg(RslRlDistillationRunnerCfg):
     obs_groups = {"policy": ["student"], "teacher": ["policy"]}
     
     policy = RslRlDistillationStudentTeacherCfg(
-        init_noise_std=1.0e-2,
+        init_noise_std=1.0,
         noise_std_type="scalar",
         student_obs_normalization=True,
         teacher_obs_normalization=True,
@@ -45,7 +46,7 @@ class AbejanoidDistillationRunnerCfg(RslRlDistillationRunnerCfg):
     
     algorithm = RslRlDistillationAlgorithmCfg(
         num_learning_epochs=8,
-        learning_rate=1.0e-3,
+        learning_rate=1.0e-4,
         gradient_length=15,
         max_grad_norm=1.0,
         optimizer="adam",
