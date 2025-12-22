@@ -116,7 +116,7 @@ class ObservationsCfg:
             params={"asset_cfg": SceneEntityCfg("robot", body_names=["left_motor_1", "right_motor_1"])},  # v2と同じLeft, Right順に修正
         )
         actions = ObsTerm(func=mdp.last_action)
-        clock = ObsTerm(func=mdp.clock, params={"cycle_time": 0.64})
+        #clock = ObsTerm(func=mdp.clock, params={"cycle_time": 0.64})
 
         def __post_init__(self):
             self.enable_corruption = False
@@ -130,6 +130,10 @@ class ObservationsCfg:
         base_yaw_roll = ObsTerm(func=mdp.base_yaw_roll, noise=Unoise(n_min=-0.02, n_max=0.02))
         joint_pos_norm = ObsTerm(func=mdp.joint_pos_limit_normalized, noise=Unoise(n_min=-0.02, n_max=0.02))
         joint_vel_rel = ObsTerm(func=mdp.joint_vel_rel, scale=0.1, noise=Unoise(n_min=-0.05, n_max=0.05))
+        #base_ang_vel = ObsTerm(func=mdp.base_ang_vel, scale=0.25)
+        #base_yaw_roll = ObsTerm(func=mdp.base_yaw_roll)
+        #joint_pos_norm = ObsTerm(func=mdp.joint_pos_limit_normalized)
+        #joint_vel_rel = ObsTerm(func=mdp.joint_vel_rel, scale=0.1)
         actions = ObsTerm(func=mdp.last_action)
 
         def __post_init__(self):
@@ -225,7 +229,7 @@ class RewardsCfg:
     # (5) Penalty for large action commands
     lin_vel_z_l2 = RewTerm(func=mdp.lin_vel_z_l2, weight=-2.0)
     ang_vel_xy_l2 = RewTerm(func=mdp.ang_vel_xy_l2, weight=-0.0001)
-    action_l2 = RewTerm(func=mdp.action_l2, weight=-0.0001)
+    action_l2 = RewTerm(func=mdp.action_l2, weight=-0.00001)
     #action_l2 = RewTerm(func=mdp.action_l2, weight=-0.001)
     flat_orientation_l2 = RewTerm(func=mdp.flat_orientation_l2, weight=-2.0)
     dof_torques_l2 = RewTerm(
@@ -239,7 +243,16 @@ class RewardsCfg:
     
     #gait_phase_reward = RewTerm(
     #    func=mdp.gait_phase_reward,
-    #    weight=10.0
+    #    weight=5.0,
+    #    params={
+    #        "asset_cfg": SceneEntityCfg("robot", body_names=[
+    #            "left_foot", "right_foot"
+    #        ]),
+    #        "sensor_cfg": SceneEntityCfg("contact_forces", body_names=[
+    #            "left_foot", "right_foot"
+    #        ]),
+    #        "phase_offset": 0.5,
+    #    },
     #)
     
     # Target speed tracking reward (based on analysis of good trajectory)
@@ -280,7 +293,7 @@ class RewardsCfg:
     #    weight=2.0,
     #    params={
     #        "sensor_cfg": SceneEntityCfg("contact_forces", body_names=[
-    #            "right_foot", "left_foot"
+    #            "left_foot", "right_foot"
     #        ]),
     #        "threshold": 0.3,
     #    },
@@ -288,10 +301,10 @@ class RewardsCfg:
     
     feet_air_time_positive_biped = RewTerm(
         func=mdp.feet_air_time_positive_biped,
-        weight=8.0,
+        weight=4.0,
         params={
             "sensor_cfg": SceneEntityCfg("contact_forces", body_names=[
-                "right_foot", "left_foot"
+                "left_foot", "right_foot"
             ]),
             "threshold": 0.4,
         },
@@ -302,10 +315,10 @@ class RewardsCfg:
         weight=-2.0,
         params={
             "sensor_cfg": SceneEntityCfg("contact_forces", body_names=[
-                "right_foot", "left_foot"
+                "left_foot", "right_foot"
             ]),
             "asset_cfg": SceneEntityCfg("robot", body_names=[
-                "right_foot", "left_foot"
+                "left_foot", "right_foot"
             ]),
         },
     )   
@@ -325,14 +338,14 @@ class RewardsCfg:
     #)
     
     # 一定の範囲を超えたらペナルティを与える
-    #feet_x_range = RewTerm(
-    #    func=mdp.feet_x_range_penalty,
-    #    weight=-2.0,
-    #    params={
-    #        "left_x_range": (-0.13, 0.06),   # 左足X範囲 (参照軌跡 mean±2std)
-    #        "right_x_range": (-0.13, 0.06),  # 右足X範囲 (参照軌跡 mean±2std)
-    #    },
-    #)
+    feet_x_range = RewTerm(
+        func=mdp.feet_x_range_penalty,
+        weight=-2.0,
+        params={
+            "left_x_range": (-0.08, 0.04),   # 左足X範囲 (参照軌跡 mean±2std)
+            "right_x_range": (-0.08, 0.04),  # 右足X範囲 (参照軌跡 mean±2std)
+        },
+    )
 
 @configclass
 class TerminationsCfg:

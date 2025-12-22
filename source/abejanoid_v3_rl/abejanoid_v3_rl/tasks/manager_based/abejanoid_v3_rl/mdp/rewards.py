@@ -2097,8 +2097,8 @@ class x_direction_imitation_reward(ManagerTermBase):
 
 def gait_phase_reward(
     env: ManagerBasedRLEnv,
-    asset_cfg: SceneEntityCfg = SceneEntityCfg("robot"),
-    sensor_cfg: SceneEntityCfg = SceneEntityCfg("contact_forces", body_names=["right_foot", "left_foot"]),
+    asset_cfg: SceneEntityCfg,
+    sensor_cfg: SceneEntityCfg,
     phase_offset: float = 0.5,
 ) -> torch.Tensor:
     """位相ベースの歩容報酬（スイング相で接地ペナルティ、スタンス相で足移動ペナルティ）"""
@@ -2124,14 +2124,14 @@ def gait_phase_reward(
     contact_forces = contact_sensor.data.net_forces_w  # Shape: [num_envs, num_bodies, 3]
     
     # 右足、左足の順で取得
-    grf_right = torch.norm(contact_forces[:, 0, :], dim=-1)  # right_foot
-    grf_left = torch.norm(contact_forces[:, 1, :], dim=-1)   # left_foot
+    grf_left = torch.norm(contact_forces[:, 0, :], dim=-1)  # left_foot
+    grf_right = torch.norm(contact_forces[:, 1, :], dim=-1)   # right_foot
     
-    # 足速度を取得 (body index: left_foot=17, right_foot=18)
+    # 足速度を取得
     asset: Articulation = env.scene[asset_cfg.name]
-    body_vel = asset.data.body_lin_vel_w
-    vel_left = torch.norm(body_vel[:, 17, :], dim=-1)
-    vel_right = torch.norm(body_vel[:, 18, :], dim=-1)
+    body_vel = asset.data.body_lin_vel_w[:, asset_cfg.body_ids, :]  # (num_envs, num_bodies, 3)
+    vel_left = torch.norm(body_vel[:, 0, :], dim=-1)
+    vel_right = torch.norm(body_vel[:, 1, :], dim=-1)
     
     # スイング相で接地していたらペナルティ
     r_grf = -(swing_mask_left * (1 - torch.exp(-0.01 * grf_left ** 2)) +

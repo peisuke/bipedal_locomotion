@@ -498,7 +498,7 @@
     <parent link="left_motor_2"/>
     <child link="left_link_3"/>
     <axis xyz="-0.0 1.0 -0.0"/>
-    <limit upper="1.0" lower="-0.0" effort="100" velocity="100"/>
+    <limit upper="1.0" lower="-0.5" effort="100" velocity="100"/>
   </joint>
   
   <joint name="left_foot_mount" type="fixed">
